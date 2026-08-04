@@ -306,3 +306,93 @@ h2 {
 
 .phone_section { margin: 30px; }
 .portfolio_section { margin: 0px 0px 30px 0px; }
+
+
+
+/* --- MOBILE BREAKPOINT (991px and smaller) --- */
+@media screen and (max-width: 991px)
+{
+    /* 1. Global Section Spacing */
+    section {
+        padding: 50px 20px 50px 20px; /* Ensures a strict, permanent 20px left/right grid padding */
+    }
+    
+    #hero {
+        padding-top: 100px; /* Adjusts for your sticky navigation bar on smaller viewports */
+    }
+
+    /* 2. Fluid Hero Typography Overrides */
+    .hero-content h1 {
+        font-size: 2.6rem; /* Shrinks the massive 3.8rem font to prevent text overflowing the screen */
+        line-height: 1.3;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.4rem;
+    }
+    
+    .hero-content p {
+        font-size: 1.05rem;
+        line-height: 1.7;
+    }
+
+    /* 3. Typing Animation Mobile Fix */
+    .typing-effect {
+        display: inline-block;
+        white-space: nowrap;
+        animation: typingMobile 4s steps(14, end) infinite, blink 0.75s step-end infinite;
+    }
+
+    /* Explicit mobile bounding box size for the text "Vikash Ranjan" */
+    @keyframes typingMobile {
+        0%, 90%, 100% { width: 0; }
+        40%, 70% { width: 275px; } /* Caps container width to fit perfectly on small screens */
+    }
+
+    /* 4. Column Stacking for Certificates & Awards Blocks */
+    .certificate-item,
+    .award-item {
+        flex-direction: column; /* Switches from desktop side-by-side view to clean vertical stack */
+        gap: 20px;
+    }
+
+    /* Standardizes uneven desktop paddings for the layout grid columns */
+    .certificate-item:first-child {
+        padding-right: 30px;
+    }
+    .certificate-item:last-child {
+        padding-left: 30px;
+    }
+
+    /* 5. Contact Section Spacing Adjustments */
+    #contact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px; /* Stacks interactive buttons neatly */
+    }
+
+    .contact-button {
+        width: 100%;
+        max-width: 340px; /* Prevents long buttons from stretching awkwardly on wider mobile views */
+        text-align: center;
+        margin: 0 !important; /* Strips competing legacy margins */
+    }
+
+    /* Education */
+    .education { text-align: center; }
+}
+
+/* Extra micro-device optimization for screens under 360px wide (e.g., iPhone SE) */
+@media screen and (max-width: 360px) {
+    .hero-content h1 {
+        font-size: 2.1rem;
+    }
+    .typing-effect {
+        animation: typingMicro 4s steps(14, end) infinite, blink 0.75s step-end infinite;
+    }
+    @keyframes typingMicro {
+        0%, 90%, 100% { width: 0; }
+        40%, 70% { width: 220px; }
+    }
+}
